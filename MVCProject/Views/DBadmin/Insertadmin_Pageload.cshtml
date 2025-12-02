@@ -1,0 +1,109 @@
+﻿@model MVCProject.Models.AdminReg
+@{
+    ViewBag.Title = "Insertadmin_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .register-card {
+        max-width: 650px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+        .register-card label {
+            font-weight: 600;
+        }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .btn-register {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 25px;
+        border-radius: 10px;
+        font-weight: 600;
+        border: none;
+    }
+
+        .btn-register:hover {
+            background-color: #0056b3;
+            color: white;
+        }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+</style>
+
+<h2>Company Register</h2>
+
+<div>
+@using (Html.BeginForm("Insertadmin_click", "DBadmin", FormMethod.Post))
+{
+
+    <div class="mb-3">
+        <label>Company Name</label>
+        @Html.TextBoxFor(m => m.cname, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.cname, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        @Html.TextBoxFor(m => m.cemail, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.cemail, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label>Phone Number</label>
+        @Html.TextBoxFor(m => m.cphone, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.cphone, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label>Address</label>
+        @Html.TextAreaFor(m => m.caddress, new { @class = "form-control", rows = "3" })
+        @Html.ValidationMessageFor(m => m.caddress, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label>About Company</label>
+        @Html.TextAreaFor(m => m.cdescription, new { @class = "form-control", rows = "3" })
+        @Html.ValidationMessageFor(m => m.cdescription, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label>Username</label>
+        @Html.TextBoxFor(m => m.Username, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+        @Html.PasswordFor(m => m.pass, new { @class = "form-control" })
+    </div>
+
+    <div class="mb-3">
+        <label>Confirm Password</label>
+        @Html.PasswordFor(m => m.cpassword, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.cpassword, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn-register">Register</button>
+    </div>
+
+    <div class="text-center mt-3">
+        @Html.DisplayFor(m => m.adminmsg)
+    </div>
+
+}
+</div>
+

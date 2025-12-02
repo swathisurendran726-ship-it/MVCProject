@@ -1,0 +1,167 @@
+﻿@model MVCProject.Models.Jobsearch
+@{
+    ViewBag.Title = "Display_pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<h2 class="page-title">Job Listings</h2>
+
+<div class="container">
+
+
+
+    <!-- Search Bar -->
+    @using (Html.BeginForm("Searchjob_click", "DBDisplayJob", FormMethod.Post))
+    {
+        <div class="search-box shadow-sm">
+            <div class="row">
+                <div class="col-md-3 mb-2">
+                    @Html.TextBoxFor(m => m.insertse.Job_Title,
+                        new { @class = "form-control search-input", placeholder = "Enter job title" })
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    @Html.TextBoxFor(m => m.insertse.JSkills,
+                        new { @class = "form-control search-input", placeholder = "Skills required" })
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    @Html.TextBoxFor(m => m.insertse.Location,
+                        new { @class = "form-control search-input", placeholder = "Job location" })
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    @Html.TextBoxFor(m => m.insertse.Experience,
+                        new { @class = "form-control search-input", placeholder = "Experience" })
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary search-btn">Search</button>
+        </div>
+
+
+
+
+
+
+        <div class="table-responsive mt-4">
+            <table class="table modern-table shadow-sm">
+                <thead>
+                    <tr>
+                        <th>Company Id</th>
+                        <th>Job Title</th>
+                        <th>Description</th>
+                        <th>Location</th>
+                        <th>Experience</th>
+                        <th>Skills</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.selectjob)
+                    {
+                        <tr>
+                            <td>@item.Company_Id</td>
+                            <td>@item.Job_Title</td>
+                            <td>@item.Job_Description</td>
+                            <td>@item.Location</td>
+                            <td>@item.Experience</td>
+                            <td>@item.JSkills</td>
+                            <td>@item.JDate.ToString("MM/dd/yyyy")</td>
+                            <td>@item.EndDate.ToString("MM/dd/yyyy")</td>
+                            <td>
+                                @Html.ActionLink(
+                                    "Apply",
+                                    "Application_load",
+                                    "AddApplication",
+                                    new { jid = item.Job_Id, cid = item.Company_Id  },
+                                    new { @class = "btn btn-sm btn-outline-primary apply-btn" }
+                                )
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        background: #f4f8ff;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .page-title {
+        text-align: center;
+        margin-top: 30px;
+        margin-bottom: 20px;
+        font-size: 32px;
+        font-weight: 700;
+        color: #0d47a1;
+    }
+
+    .search-box {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 20px;
+        border-left: 6px solid #0d6efd;
+        margin-bottom: 15px;
+    }
+
+    .search-input {
+        border-radius: 8px;
+        border: 1px solid #bcd0ff;
+        padding: 10px;
+    }
+
+        .search-input:focus {
+            border-color: #0d6efd;
+            box-shadow: 0px 0px 6px rgba(13, 110, 253, 0.4);
+        }
+
+    .search-btn {
+        margin-top: 10px;
+        width: 150px;
+        border-radius: 8px;
+        background-color: #0d6efd;
+    }
+
+    .modern-table {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+        .modern-table thead {
+            background: linear-gradient(to right, #0d6efd, #003c8f);
+            color: white;
+            text-align: center;
+        }
+
+        .modern-table tbody tr:hover {
+            background-color: #e7f0ff;
+            transition: 0.2s;
+        }
+
+    td, th {
+        vertical-align: middle !important;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .apply-btn {
+        border-radius: 6px;
+        padding: 5px 12px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .container {
+        max-width: 1200px;
+    }
+</style>

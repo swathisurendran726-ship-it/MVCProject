@@ -1,0 +1,85 @@
+﻿@model MVCProject.Models.Logins
+@{
+    ViewBag.Title = "Login_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .login-container {
+        max-width: 420px;
+        margin: 60px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        font-family: Arial, sans-serif;
+    }
+
+    .login-title {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 26px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .login-label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+        color: #444;
+    }
+
+    .login-input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-size: 15px;
+    }
+
+    .login-button {
+        width: 100%;
+        padding: 12px;
+        background: #4CAF50;
+        border: none;
+        color: white;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+        .login-button:hover {
+            background: #45a049;
+        }
+
+    .error-msg {
+        color: red;
+        font-size: 14px;
+    }
+</style>
+
+
+<div class="login-container">
+    <div class="login-title">Login</div>
+
+    @using (Html.BeginForm("Login_click", "DBLogins", FormMethod.Post))
+    {
+        <label class="login-label">Username</label>
+        @Html.TextBoxFor(m => m.username, new { @class = "login-input", placeholder = "Enter username" })
+        @Html.ValidationMessageFor(m => m.username, "", new { @class = "error-msg" })
+
+        <label class="login-label">Password</label>
+        @Html.PasswordFor(m => m.password, new { @class = "login-input", placeholder = "Enter password" })
+        @Html.ValidationMessageFor(m => m.password, "", new { @class = "error-msg" })
+
+        <input type="submit" value="Login" class="login-button" />
+
+        <div style="margin-top:10px; text-align:center; color:red;">
+            @Html.DisplayFor(m => m.msg)
+        </div>
+    }
+</div>
+

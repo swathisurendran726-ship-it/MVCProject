@@ -1,0 +1,63 @@
+﻿
+@{
+    ViewBag.Title = "AdminHome";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .admin-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .admin-heading {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .admin-buttons {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .admin-btn {
+        padding: 14px 28px;
+        background-color: #4CAF50;
+        color: white;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .admin-btn:hover {
+            background-color: #45a049;
+            text-decoration: none;
+            color: #fff;
+        }
+</style>
+
+<div class="admin-container">
+    <div class="admin-heading">Admin Home Page</div>
+
+    <h3>Welcome Admin</h3>
+  
+
+    <div class="admin-buttons">
+
+        <!-- Redirect to Job Insert Page -->
+        <a href="/DBJobIns/InsertJob_Pageload" class="admin-btn">Add Job Vacancy</a>
+    </div>
+</div>
